@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A century of factors</title>
+<meta name="claude:search" content="An interactive market-history page for investors covering 1926 to 2026. It charts stock factor returns, seven asset bubbles, how investment booms fed them, big tech's AI spending, how AI prices and earnings feed each other, industry leaders by decade, oil shocks and productivity and crypto, all against the Federal Reserve's interest rate. Readers zoom into bubbles, compare decades and switch to inflation-adjusted returns. Sky blue header, white charts, sector small multiples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reflex.css">
+</head>
+<body>
+<header class="band sky">
+  <div class="in">
+    <h1 id="headline">Six bubbles burst. Buyers at the top waited 2 to 21 years to get even.</h1>
+    <p class="lede">A century of US stock returns, July 1926 to October 2026, set against the Federal Reserve's interest rate. Pick a bubble to zoom the chart to it.</p>
+    <div class="seg kind" role="group" aria-label="Bubble type"><button data-v="" aria-pressed="true">All bubbles</button><button data-v="price" aria-pressed="false">Price bubbles</button><button data-v="earnings" aria-pressed="false">Earnings bubbles</button></div>
+    <div class="bubs" id="bubs" role="group" aria-label="Bubbles"></div>
+    <section class="card" id="factors" aria-label="Factor returns over time">
+      <div class="top">
+        <div><h2 id="mainTitle">What each factor paid, and what the Fed charged</h2><p class="sub" id="mainSub"></p></div>
+        <div class="ctl">
+          <div class="seg" id="mode" role="group" aria-label="Chart view"><button data-v="level" aria-pressed="true">Returns</button><button data-v="gap" aria-pressed="false">Mean reversion</button></div>
+          <div class="seg" id="win" role="group" aria-label="Rolling window"><button data-v="12" aria-pressed="false">1 yr</button><button data-v="36" aria-pressed="false">3 yr</button><button data-v="60" aria-pressed="true">5 yr</button><button data-v="120" aria-pressed="false">10 yr</button></div>
+          <button class="btn" id="reset" hidden>Show full century</button>
+        </div>
+      </div>
+      <div class="leg" id="leg"></div>
+      <div id="mainChart"></div>
+    </section>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections"><div class="in">
+  <div class="scroll links"><a href="#revert">Mean reversion</a><a href="#bubbles">Bubbles</a><a href="#reflexivity">AI loop</a><a href="#decades">Decades</a><a href="#productivity">Productivity</a><a href="#shocks">Shocks</a><a href="#sectors">Sectors</a><a href="#liquidity">Liquidity</a><a href="#crypto">Crypto</a><a href="#method">Method</a></div>
+  <div class="seg" id="real" role="group" aria-label="Inflation"><button data-v="0" aria-pressed="true">Before inflation</button><button data-v="1" aria-pressed="false">After inflation</button></div>
+</div></nav>
+<main>
+<section class="band" id="revert"><div class="in">
+  <h2>Every factor here did better after bad stretches than after good ones</h2>
+  <p class="txt">For each factor, take the best and worst fifth of its five-year stretches, then look at the five years that followed. If returns mean-revert, a bad stretch is followed by a better one. The stretches overlap, so there are few truly separate cases: read this as a tendency, not a signal.</p>
+  <div id="revertChart"></div>
+  <h3>Factors as they were discovered</h3>
+  <p class="txt">Most premiums shrank after researchers published them. Figures are average yearly returns of a long-minus-short portfolio, before trading costs. "Longest wait" is the longest time spent below a previous high.</p>
+  <div id="factorTable"></div>
+</div></section>
+<section class="band tint" id="bubbles"><div class="in">
+  <h2>Seven bubbles, up close</h2>
+  <h3 id="cycle">The capital cycle: watch the supply</h3>
+  <p class="txt">Most bubble stories are about demand. The capital cycle, a theory developed at Marathon Asset Management and set out in Edward Chancellor's <a href="https://link.springer.com/book/10.1007/978-1-137-57165-6"><i>Capital Returns</i></a>, looks at supply: <a href="https://moneyweek.com/419203/edward-chancellor-interview-capital-cycle">how much money is flowing into an industry</a>, and what that does to later profits.</p>
+  <div class="leg static"><span><i style="background:var(--s1)"></i>Returns on investment</span><span><i class="dashed"></i>Capacity</span></div>
+  <ol class="cycle">
+    <li><b>Money rushes in</b>High returns attract investors, lenders and new rivals. AI is here: five companies' <a href="#capex">capital spending</a> is at a record.</li>
+    <li><b>Capacity arrives</b>Wells, homes, networks and chip plants take time to build, so supply lands after the decision to spend.</li>
+    <li><b>Returns fall</b>Supply passes demand and prices drop, as with oil in 2014 and long-distance fiber after 2000.</li>
+    <li><b>Money leaves</b>Spending is cut and weak firms close. Survivors earn more, and the cycle can start again.</li>
+  </ol>
+  <p class="sub">The curves are a sketch, not data.</p>
+  <p class="txt">The same idea shows up across the whole market in the <a href="#factorTable">Investment factor</a>, which buys <a href="https://econpapers.repec.org/RePEc:bla:jfinan:v:63:y:2008:i:4:p:1609-1651">firms that expand slowly</a> and bets against firms that expand fast. <span id="cma"></span></p>
+  <p class="txt">Each bubble below is marked a strong, partial or poor fit. That is a judgment, with the evidence beside it. In the shale and dot-com booms, stocks peaked before investment did, so a peak in spending confirmed the turn and did not warn of it.</p>
+  <h3>How to read the charts</h3>
+  <p class="txt">Each chart starts at 100, with dividends reinvested, on a scale where equal heights are equal percentage moves. The Fed's rate runs along the bottom. Where the capital cycle fits, a second chart shows investment as a share of GDP on the same dates.</p>
+  <p class="txt"><b>Price or earnings?</b> In a price bubble, investors pay more and more for each dollar of profit, and it ends when they stop. In an earnings bubble the price looks fair because profits themselves are unusually high, and it ends when profits fall. The labels are a judgment from the evidence given under each bubble; most have some of both.</p>
+  <div class="seg kind" role="group" aria-label="Bubble type"><button data-v="" aria-pressed="true">All bubbles</button><button data-v="price" aria-pressed="false">Price bubbles</button><button data-v="earnings" aria-pressed="false">Earnings bubbles</button></div>
+  <div id="chapters"></div>
+</div></section>
+<section class="band" id="reflexivity"></section>
+<section class="band tint" id="decades"><div class="in">
+  <h2>Every decade had different winners</h2>
+  <p class="txt">The five best of up to 49 industries in each decade, by yearly return. Orange marks semiconductors, which are added to technology decades even when they missed the top five. The 1920s start in July 1926 and the 2020s run to October 2026. Treat early winners with care: in 1930 the computer group held 4 listed companies, aircraft 4, banks 3 and medical equipment 3.</p>
+  <div class="decs" id="decs"></div>
+  <h3>All 49 industries, decade by decade</h3>
+  <p class="txt">Numbers are yearly returns. Blue beat the market that decade, red trailed it. Choose a decade to sort by it. A dash means the group has no complete data for that decade.</p>
+  <div class="scroll" id="heat"></div>
+</div></section>
+<section class="band" id="productivity"><div class="in">
+  <h2>The 2020s productivity gain came early. The 1990s gain came late.</h2>
+  <p class="txt">Total Factor Productivity (TFP) is output growth that more labor and more capital can't explain, the closest thing to a measure of technology paying off. Both decades are lined up from their first quarter.</p>
+  <div class="ctl"><div class="seg" id="tfpMode" role="group" aria-label="Productivity measure"><button data-v="2" aria-pressed="true">Adjusted for utilization</button><button data-v="1" aria-pressed="false">Raw</button></div></div>
+  <div class="tri" id="tfp"></div>
+  <div class="two" id="tfpText"></div>
+</div></section>
+<section class="band tint" id="shocks"><div class="in">
+  <h2>Oil shocks, crashes and the Fed</h2>
+  <p class="txt">Numbers on the chart match the events below. Monthly oil prices start in 1946; they are in <span id="oilUnit"></span> dollars.</p>
+  <div id="oilChart"></div>
+  <div id="events"></div>
+</div></section>
+<section class="band" id="sectors"><div class="in">
+  <h2>Deeper factors: defensives, size and sectors</h2>
+  <p class="txt">Rolling five-year yearly returns for each group against the whole market and the Fed's rate.</p>
+  <div class="leg static"><span><i style="background:var(--s1)"></i>Group</span><span><i style="background:var(--mute)"></i>Market</span><span><i style="background:var(--ink)"></i>Fed rate</span></div>
+  <div class="multi" id="multi"></div>
+  <h3>What paid when the Fed was raising or cutting</h3>
+  <p class="txt">Average yearly return in months when the Fed's rate was more than a quarter point above, below, or within a quarter point of its level a year earlier. This shows what happened together, not what rates caused: cuts often follow crashes, and rebounds follow both.</p>
+  <div id="rates"></div>
+</div></section>
+<section class="band tint" id="liquidity"><div class="in">
+  <h2>What liquidity means, and how it is measured here</h2>
+  <p class="txt">Liquidity is money that is ready to spend or invest. When it grows faster than the economy needs for everyday buying and selling, the extra can end up in stocks, houses or crypto. This page calls that gap <b>excess liquidity</b>.</p>
+  <p class="txt"><b>Excess liquidity = yearly growth in M2 − yearly growth in nominal GDP</b></p>
+  <div class="two">
+    <ul>
+      <li><b>M2</b> is the Fed's broad count of money: cash, checking and savings accounts, small time deposits and retail money market funds.</li>
+      <li><b>Nominal GDP</b> is the dollar value of everything the economy produces, inflation included.</li>
+      <li><b>Yearly growth</b> compares each month with the same month a year earlier. GDP is quarterly, so all three months of a quarter share one figure.</li>
+    </ul>
+    <ul id="liqExample"></ul>
+  </div>
+  <div id="liqChart"></div>
+  <h3>What this measure misses</h3>
+  <div class="two"><ul>
+    <li>It is one simple definition among many. Others use the Fed's balance sheet, bank reserves, credit growth or global money.</li>
+    <li>It counts US money only, while crypto trades worldwide.</li>
+  </ul><ul>
+    <li>It tracks growth, not the pile. After 2020 the gap turned negative while much of the extra money was still there, which may be one reason crypto rose in 2023.</li>
+    <li>A crash in GDP lifts it even if no money is created. Part of the 2020 spike is the economy shrinking. Figures are also revised, so investors at the time saw different numbers.</li>
+  </ul></div>
+</div></section>
+<section class="band" id="crypto"><div class="in">
+  <h2>Crypto paid most when money outgrew the economy</h2>
+  <p class="txt">Excess liquidity is money supply growth minus growth in the economy, <a href="#liquidity">as defined above</a>. The chart starts at 100 in August 2010, when bitcoin's price history begins; Ether joins at 100 in May 2016. Each gridline is ten times the one below.</p>
+  <div id="cryptoChart"></div>
+  <h3>The typical month, with and without excess liquidity</h3>
+  <p class="txt">Median monthly return since September 2010 (Ether since June 2016). Medians are used because a few enormous early months would swamp an average.</p>
+  <div id="liqDots"></div>
+  <div class="two" id="cryptoText"></div>
+</div></section>
+<section class="band tint" id="method"><div class="in">
+  <h2>Method, sources and limits</h2>
+  <div class="two">
+    <ul>
+      <li><b>Returns:</b> <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth French Data Library</a>, monthly, value-weighted, built from CRSP. Copyright Eugene F. Fama and Kenneth R. French. They end in October 2026.</li>
+      <li><b>Fed rate:</b> <a href="https://fred.stlouisfed.org/series/M13009USM156NNBR">New York Fed discount rate</a> to June 1954, then the <a href="https://fred.stlouisfed.org/series/FEDFUNDS">effective fed funds rate</a>. They are different rates: at the join the first was 1.50% and the second 0.80%.</li>
+      <li><b>Productivity:</b> <a href="https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/">San Francisco Fed quarterly TFP</a> (John Fernald), December 2026 release, checked against the <a href="https://fred.stlouisfed.org/series/MFPNFBS">annual BLS series</a>.</li>
+      <li><b>Crypto and money:</b> bitcoin from <a href="https://www.blockchain.com/explorer/charts/market-price">Blockchain.com</a>, Ether from FRED series <a href="https://fred.stlouisfed.org/series/CBETHUSD">CBETHUSD</a>, month-end prices; money and output from <a href="https://fred.stlouisfed.org/series/M2SL">M2SL</a> and <a href="https://fred.stlouisfed.org/series/GDP">GDP</a>. October 2026 uses third-quarter GDP.</li>
+      <li><b>Oil, inflation, recessions:</b> FRED series <a href="https://fred.stlouisfed.org/series/WTISPLC">WTISPLC</a>, <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPIAUCNS</a> and <a href="https://fred.stlouisfed.org/series/USREC">USREC</a>. No October 2025 inflation figure exists, so it is interpolated.</li>
+    </ul>
+    <ul>
+      <li><b>Investment:</b> national accounts figures from FRED (<a href="https://fred.stlouisfed.org/series/A679RC1Q027SBEA">technology</a>, <a href="https://fred.stlouisfed.org/series/E318RC1Q027SBEA">drilling</a>, <a href="https://fred.stlouisfed.org/series/PRFI">homes</a>) divided by <a href="https://fred.stlouisfed.org/series/GDP">GDP</a>, quarterly to Q3 2026. They cover whole categories, not only the companies in each bubble.</li>
+      <li><b>Big tech spending</b> is cash paid for property and equipment in SEC filings, worldwide and for all purposes, not only AI. It leaves out most leased data centers. Quarters are worked out from year-to-date totals. Oracle's quarters end a month before the calendar's. Amazon's figures use a slightly wider definition from late 2016.</li>
+      <li><b>Factors are long-minus-short spreads.</b> Inflation affects both sides, so the inflation switch leaves them unchanged. The market factor is stocks minus Treasury bills.</li>
+      <li><b>Low beta</b> is the calmest fifth of stocks minus the most volatile fifth, with no leverage. It therefore loses when the market rises; strategies sold as low-beta usually adjust for that.</li>
+      <li><b>The Nifty 50 is a proxy:</b> large growth stocks, not the 50 names.</li>
+      <li><b>Industries are not single technologies.</b> Radio, for instance, sits inside electronic equipment. The semiconductors group also includes other electronic equipment, such as communications gear, and before 1950 it is shown as radio and electronics. It held only 2 companies in 1930, so its early line is close to a pair of stocks.</li>
+      <li><b>Sector groups</b> such as defensives are equal-weighted averages of French industries, rebalanced monthly.</li>
+      <li><b>Bubble dates</b> are picked with hindsight. This page is history, not investment advice.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="vendor/d3.v7.9.0.min.js"></script>
+<script src="data/data.js"></script>
+<script src="data/ai.js"></script>
+<script src="data/reflex.js"></script>
+<script src="data/forward.js"></script>
+<script src="content.js"></script>
+<script src="forward.js"></script>
+<script src="app.js"></script>
+<script src="reflex.js"></script>
+</body>
+</html>
